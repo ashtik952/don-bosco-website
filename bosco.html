@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>St. Dominic Savio & Don Bosco</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background: #122242;
+      margin: 0;
+      color: #f9f6f2;
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+    }
+    h1 {
+      text-align: center;
+      margin-top: 34px;
+      margin-bottom: 20px;
+      color: #7ecafe;
+      font-size: 2.7em;
+      letter-spacing: 3px;
+      font-weight: 600;
+      text-shadow: 0 4px 28px #1a447e60;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto 0 auto;
+      padding: 0 14px 30px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+      justify-content: center;
+    }
+    .card {
+      background: linear-gradient(135deg, #122242 80%, #19407B 100%);
+      border-radius: 22px;
+      box-shadow: 0 6px 28px #121f4e70, 0 0px 0px #7ebaf3;
+      padding: 36px 22px 32px 22px;
+      width: 340px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.4s, transform 0.4s, border 0.3s, background 0.45s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 2.3px solid #7ecafe00;
+    }
+    .card:hover {
+      box-shadow: 0 16px 50px #377ad6ad, 0 0 12px #7ebaf3cc;
+      border: 2.3px solid #7ecafe;
+      transform: scale(1.032) translateY(-8px) rotate(-1deg);
+      background: linear-gradient(150deg, #132a4a 75%, #307bda 100%);
+    }
+    h2 {
+      color: #7ebaf3;
+      font-size: 2em;
+      margin-bottom: 11px;
+      margin-top: 0;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 14px #295a9237;
+      font-weight: 500;
+      transition: color 0.32s;
+    }
+    .card:hover h2 {
+      color: #fbc060;
+      text-shadow: 0 2px 16px #ffb32360;
+    }
+    .portrait-img {
+      width: 160px;
+      height: 194px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 3.5px solid #7ebaf3;
+      box-shadow: 0 6px 28px #25467e6c;
+      margin-bottom: 10px;
+      margin-top: 2px;
+      background: #232c3e;
+      transition: box-shadow 0.35s, border-color 0.35s, transform 0.48s;
+    }
+    .card:hover .portrait-img {
+      box-shadow: 0 20px 54px #79c5fb80, 0 0 23px #fbc06040;
+      border-color: #fbc060;
+      transform: scale(1.11) rotate(-2deg);
+    }
+    .caption {
+      font-size: 1.11em;
+      color: #f6deae;
+      margin-bottom: 7px;
+      font-style: italic;
+      letter-spacing: 0.08em;
+    }
+    .bio {
+      margin: 14px 0 0 0;
+      font-size: 1.09em;
+      line-height: 1.72;
+      text-align: left;
+      background: linear-gradient(90deg, #1b2a44 70%, #243f70 98%);
+      border-radius: 12px;
+      padding: 10px 18px;
+      box-shadow: 0 2px 14px #243e7245;
+      color: #f3e6cb;
+      border: 1.5px solid #7ebaf300;
+      transition: border 0.33s;
+    }
+    .card:hover .bio {
+      border: 1.5px solid #fbc060;
+      background: linear-gradient(100deg, #2d476b 65%, #735f4a 98%);
+      color: #ffd780;
+    }
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 22;
+      left: 0; top: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(18,34,66,0.96);
+      justify-content: center;
+      align-items: center;
+      text-align: left;
+      overflow: auto;
+      padding: 0;
+    }
+    .modal-content {
+      background: #1c2a47;
+      color: #f9f6f2;
+      padding: 38px 18px 19px 18px;
+      border-radius: 18px;
+      max-width: 630px;
+      box-shadow: 0 10px 44px #217db0a8;
+      margin: 32px auto;
+      position: relative;
+      animation: fadeIn .7s;
+    }
+    @keyframes fadeIn{
+      from{transform: scale(0.93);opacity:0.1;}
+      to{transform: scale(1);opacity:1;}
+    }
+    .close {
+      color: #ffbf60;
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      font-size: 2.1em;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 24;
+      transition: color 0.18s;
+    }
+    .close:hover { color: #d64646; }
+    .modal h2 {
+      text-align: center;
+      color: #7ebaf3;
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-size: 2em;
+      font-weight: 600;
+    }
+    .modal img {
+      display:block;
+      margin: 0 auto 16px auto;
+      width: 130px; height: 154px; border-radius:12px; border:2px solid #7ebaf3;
+      box-shadow: 0 2px 12px #4273b060;
+      background:#161f34;
+    }
+    .modal .small {
+      font-size:0.97em; color:#ffd780;font-style:italic;text-align:center;margin-bottom:18px;
+      display:block;
+    }
+    /* Responsive Modal */
+    @media (max-width: 700px) {
+      .modal-content{padding:16px 4vw 9px 4vw;}
+      .modal img {width:70px; height:88px;}
+    }
+    /* Button styles */
+    .read-more {
+      display: inline-block;
+      background: #1b3971;
+      color: #fbc060;
+      border: 2px solid #fbc060;
+      border-radius: 7px;
+      font-size: 1.1em;
+      padding: 13px 35px 13px 20px;
+      margin: 24px 0 0 0;
+      font-family: 'Georgia', serif;
+      cursor: pointer;
+      box-shadow: 0 4px 13px #6279a642;
+      letter-spacing: 0.14em;
+      font-weight: bold;
+      position: relative;
+      transition: background 0.22s, color 0.19s, box-shadow 0.33s, border 0.22s, transform 0.22s;
+      min-width: 130px;
+      outline: none;
+    }
+    .read-more:after {
+      content: '→';
+      display: inline-block;
+      margin-left: 14px;
+      font-size: 1.25em;
+      font-weight: bold;
+      vertical-align: middle;
+      color: #fbc060;
+      transition: color 0.16s, margin-left 0.18s;
+    }
+    .read-more:hover, .read-more:focus {
+      background: #fbc060;
+      color: #19407B;
+      border: 2px solid #19407B;
+      transform: scale(1.07);
+    }
+    .read-more:hover:after, .read-more:focus:after {
+      color: #19407B;
+      margin-left: 21px;
+    }
+    html {scroll-behavior:smooth;}
+  </style>
+</head>
+<body>
+  <h1>Saints of Classic Compassion</h1>
+  <div class="container">
+    <!-- CARD 1: ST DOMINIC SAVIO -->
+    <div class="card">
+      <h2>St. Dominic Savio</h2>
+      <img class="portrait-img" src="ST DOMINIC.jpg" alt="St Dominic Savio">
+      <div class="caption">St. Dominic Savio</div>
+      <div class="bio">
+        Dominic Savio (1842–1857) was an Italian student celebrated for purity, devotion, and kindness. Died at 14; youngest non-martyr saint—an icon of cheerful faith and heroic virtue [image:1].
+      </div>
+      <button class="read-more" onclick="document.getElementById('modal-savio').style.display='flex'">
+        Read More
+      </button>
+    </div>
+    <!-- CARD 2: ST JOHN BOSCO -->
+    <div class="card">
+      <h2>St. John Bosco</h2>
+      <img class="portrait-img" src="JOHN BOSCO.jpg" alt="St John Bosco">
+      <div class="caption">St. John Bosco</div>
+      <div class="bio">
+        John Bosco (1815–1888), “Don Bosco”, priest and educator who transformed youth education. Orphaned at two, created the Salesians, and changed lives by kindness, reason, and faith [image:2].
+      </div>
+      <button class="read-more" onclick="document.getElementById('modal-bosco').style.display='flex'">
+        Read More
+      </button>
+    </div>
+    <!-- Add more cards for other saints -->
+  </div>
+
+  <!-- MODAL FOR DOMINIC SAVIO -->
+  <div class="modal" id="modal-savio">
+    <div class="modal-content">
+      <span class="close" onclick="document.getElementById('modal-savio').style.display='none'">&times;</span>
+      <h2>St. Dominic Savio</h2>
+      <img src="ST DOMINIC.jpg" alt="St Dominic Savio">
+      <span class="small">April 2, 1842 – March 9, 1857</span>
+      <div>
+        St. Dominic Savio was born in San Giovanni di Riva, Italy, to a blacksmith father and seamstress mother. From childhood, Dominic showed unusual piety, intelligence, and kindness. He received First Communion at age seven, dedicating himself to prayer, daily Mass, and avoiding sin. At twelve, he joined the Oratory of St. John Bosco in Turin, quickly becoming known for his charity, teaching catechism and caring for sick friends. His rule: “Have Jesus and Mary as friends; prefer death over sin.”
+
+        He founded the Immaculate Conception Sodality, inspired others, and lived a joyful faith. Dominic's health declined at age 14, leading to his early death in 1857. His teacher, St. John Bosco, wrote his biography, helping secure Savio’s canonization in 1954 as the youngest non-martyr saint in Catholic history. Dominic remains a symbol of youthful holiness, cheerful virtue, and heroic everyday faith[web:29][web:30][web:31][web:32].
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FOR JOHN BOSCO -->
+  <div class="modal" id="modal-bosco">
+    <div class="modal-content">
+      <span class="close" onclick="document.getElementById('modal-bosco').style.display='none'">&times;</span>
+      <h2>St. John Bosco</h2>
+      <img src="JOHN BOSCO.jpg">
+      <span class="small">August 16, 1815 – January 31, 1888</span>
+      <div>
+        St. John Bosco, called Don Bosco, was born in Becchi near Turin, Italy. Losing his father at age two, he was raised in poverty by his strong Christian mother. Even as a boy, John gathered children to teach prayers and entertain them. Inspired by a dream at age nine to “win hearts with kindness,” he studied, worked hard, and was ordained a priest in 1841.
+
+        Don Bosco focused his life on the care and education of poor youth, founding a network of oratories for shelter, work, and recreation. He developed the “Preventive System”—education grounded in reason, religion, and kindness—replacing punishment with loving guidance. Don Bosco's Oratory grew, and he founded the Salesians of Don Bosco and, later, the Salesian Sisters. His legacy lives on across the world, shaping Catholic education and inspiring generations. Canonized in 1934, John Bosco remains “Father, Teacher, and Friend of the Young”[web:35][web:39][web:37][web:41].
+      </div>
+    </div>
+  </div>
+  <script>
+    // Close modals when clicking outside modal-content
+    window.onclick = function(event) {
+      var savio = document.getElementById('modal-savio');
+      var bosco = document.getElementById('modal-bosco');
+      if(event.target==savio){savio.style.display='none';}
+      if(event.target==bosco){bosco.style.display='none';}
+    }
+  </script>
+</body>
+</html>
